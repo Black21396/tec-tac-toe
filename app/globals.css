@@ -50,11 +50,10 @@ body{
   font-size: 20px;
 }
 
-.winContainer{
-  padding: 10px;;
-  width: 300px;
-  display: flex;
-  justify-content: space-around;
+.drawMsg{
+  font-weight: bold;
+  color: gray;
+  font-size: 20px;
 }
 
 .resetBtn{
