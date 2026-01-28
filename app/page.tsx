@@ -29,6 +29,12 @@ export default function Home() {
 
   }, [cells]);
 
+  const resetGame = () => {
+    setCells(["", "", "", "", "", "", "", "", ""]);
+    setTurn("X");
+    setIsWin(false);
+  };
+
   return (
     <div className={"container"}>
       <h1>Tic Tac Toe</h1>
@@ -40,7 +46,12 @@ export default function Home() {
         })}
       </div>
       {!isWin && <p className="turnMsg">{turn} should play</p>}
-      {isWin && <p className="winMsg">{turn === "X" ? "O" : "X"} wins</p>}
+      {
+      isWin && <div className="winContainer">
+        <p className="winMsg">{turn === "X" ? "O" : "X"} wins</p>
+        <button className="resetBtn" onClick={resetGame}>ResetGame</button>
+      </div>
+      }
     </div>
   );
 }
