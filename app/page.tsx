@@ -1,8 +1,10 @@
 "use client";
 import { useState } from "react";
+import Cell from "./components/cell";
 
 export default function Home() {
-  const [cells, setCells] = useState(["", "x", "", "", "", "", "", "", ""]);
+  const [cells, setCells] = useState(["", "", "", "", "", "", "", "", ""]);
+  const [turn, setTurn] = useState("X");
 
   return (
     <div className={"container"}>
@@ -10,9 +12,7 @@ export default function Home() {
       <div className={"board"}>
         {cells.map((cell, index) => {
           return (
-            <div key={index} className="cell">
-              {cells[index]}
-            </div>
+            <Cell key={index} index={index} cells={cells} setCells={setCells} turn={turn} setTurn={setTurn}/>
           );
         })}
       </div>
