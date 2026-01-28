@@ -34,3 +34,12 @@
   color: blue;
 }
 
+.turnMsg{
+  font-weight: bold;
+  color: gray;
+}
+
+.winMsg{
+  font-weight: bold;
+  color: green;
+}

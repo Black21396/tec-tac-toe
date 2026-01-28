@@ -7,10 +7,12 @@ type cellProps = {
     setCells: Dispatch<SetStateAction<string[]>>,
     turn: string,
     setTurn: Dispatch<SetStateAction<string>>,
+    isWin: boolean,
 
 };
-export default function Cell({index, cells, setCells, turn, setTurn}: cellProps){
+export default function Cell({index, cells, setCells, turn, setTurn, isWin}: cellProps){
     const handleCellClick = () => {
+        if (!isWin)
         if (cells[index] === ""){
             const newCells = [...cells];
             newCells[index] = turn;
